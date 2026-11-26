@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { MdDelete } from "react-icons/md";
 import { Link, useNavigate, useParams } from 'react-router'
-import { GoArrowLeft } from "react-icons/go";
+import { GoArrowLeft, GoChevronDown } from "react-icons/go"
 
 type Project = {
   id: string
@@ -30,6 +30,9 @@ export default function ProjectPage() {
   const navigate = useNavigate()
   const [isDeleting, setIsDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState('')
+
+  const [updatingTaskId, setUpdatingTaskId] = useState<number | null>(null)
+  const [statusError, setStatusError] = useState('')
 
   useEffect(() => {
     fetch(`https://emer-ba4t.onrender.com/projects/${id}`)
@@ -153,6 +156,53 @@ export default function ProjectPage() {
         setDeleteError("")
       }
 
+      const statusStyles = {
+        todo: "border-white/15 bg-white/5 text-gray-300",
+        inProgress: "border-sky-400/25 bg-sky-400/10 text-sky-300",
+        done: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
+      }
+
+      async function handleChangeStatus(taskId:number, newStatus: Task['status']) {
+        if (updatingTaskId !== null) return
+
+        setUpdatingTaskId(taskId)
+        setStatusError('')
+
+        try {
+          const response = await fetch(
+            `https://emer-ba4t.onrender.com/tasks/${taskId}`,
+            {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                status: newStatus,
+              }),
+            }
+          )
+
+          if (!response.ok) {
+            throw new Error('Failed to update status. Please try again.')
+          }
+
+          const updatedTask: Task = await response.json()
+
+          setTasks(previousTasks =>
+            previousTasks.map(task =>
+              task.id === taskId ? updatedTask : task
+            )
+          )
+        } catch (error) {
+          setStatusError(
+            error instanceof Error
+            ? error.message
+            : 'Failed to update status.'
+          )
+        } finally {
+          setUpdatingTaskId(null)
+        }
+      }
 
   return (
     <>
@@ -186,18 +236,88 @@ export default function ProjectPage() {
       </div>
 
       <div className="mt-6 flex flex-col gap-3">
+        {updatingTaskId !== null && (
+          <p role="status" className="text-sm text-white/50">
+            Saving status...
+          </p>
+        )}
+
+        {statusError && (
+          <p role="alert" className="text-sm text-red-400">
+            {statusError}
+          </p>
+        )}
+
         {tasks.map(task => (
-          <div key={task.id} className='rounded-xl flex justify-between border border-white/20 bg-sky-500/10 p-4'>
-            <h3 className="font-bold">{task.title}</h3>
-            <div className="flex align-baseline gap-2">
-              <p className="mt-1 text-sm text-gray-400">{task.status}</p>
-              <button className="text-red-500 hover:text-red-700 cursor-pointer" onClick={() => handleDeleteTask(task.id)}>
+          <div
+            key={task.id}
+            className="flex flex-col gap-4 rounded-xl border border-white/15 bg-sky-500/5 p-4 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <h3
+              className={`min-w-0 flex-1 font-medium break-words ${
+                task.status === "done"
+                  ? "text-white/40 line-through"
+                  : "text-white"
+              }`}
+            >
+              {task.title}
+            </h3>
+
+            <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
+              <div className="relative">
+                <select
+                  value={task.status}
+                  disabled={updatingTaskId !== null}
+                  aria-label={`Status of ${task.title}`}
+                  onChange={event => {
+                    const status = event.target.value
+
+                    if (
+                      status === "todo" ||
+                      status === "inProgress" ||
+                      status === "done"
+                    ) {
+                      handleChangeStatus(task.id, status)
+                    }
+                  }}
+                  className={`min-h-11 w-36 cursor-pointer appearance-none rounded-lg border py-2 pr-9 pl-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sky-400/60 disabled:cursor-wait disabled:opacity-50 ${
+                    statusStyles[task.status]
+                  }`}
+                >
+                  <option value="todo" className="bg-[#0d1726] text-gray-300">
+                    To do
+                  </option>
+
+                  <option value="inProgress" className="bg-[#0d1726] text-sky-300">
+                    In progress
+                  </option>
+
+                  <option value="done" className="bg-[#0d1726] text-emerald-300">
+                    Done
+                  </option>
+                </select>
+
+                <GoChevronDown
+                  size={16}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-white/50"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleDeleteTask(task.id)}
+                disabled={updatingTaskId === task.id}
+                aria-label={`Delete ${task.title}`}
+                className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-white/40 transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:cursor-wait disabled:opacity-40"
+              >
                 <MdDelete size={20} />
               </button>
             </div>
           </div>
         ))}
       </div>
+      
     </section>
 
     {deleteConfirmation && (
@@ -241,3 +361,4 @@ export default function ProjectPage() {
     </>
   )
 }
+ 
