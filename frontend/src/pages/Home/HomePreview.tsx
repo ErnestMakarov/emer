@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { CgProfile } from "react-icons/cg";
 import {
   GoArrowRight,
   GoFileDirectory,
@@ -38,7 +39,7 @@ export default function HomePreview() {
     >
       <div className="mx-auto max-w-[1240px]">
         <p className="mb-5 text-[10px] tracking-[0.25em] text-white/60 sm:mb-7 sm:text-xs">
-          01 — YOUR WORKSPACE
+          YOUR WORKSPACE
         </p>
 
         <div className="rounded-2xl border border-white/15 bg-linear-to-br from-[#101d2b]/80 to-[#0a1520]/60 p-5 sm:p-8 lg:p-12">
@@ -51,7 +52,7 @@ export default function HomePreview() {
               aria-hidden="true"
               className="flex size-9 items-center justify-center rounded-full bg-blue-500/25 text-sm font-medium text-blue-100"
             >
-              E
+               <CgProfile className='size-6' />
             </div>
           </div>
 
@@ -87,7 +88,7 @@ export default function HomePreview() {
 
             <Link
               to="/workspace/main"
-              className="flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
+              className="flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-linear-to-r from-cyan-500 to-blue-500/20 text-white px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
             >
               <GoPlus size={19} aria-hidden="true" />
               New project
