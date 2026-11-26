@@ -1,70 +1,23 @@
-import { useState } from 'react'
 import { NavLink } from 'react-router'
+import { GoArrowUpRight } from "react-icons/go";
 
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  
-  function HandleMenuToggle() {
-    setIsMenuOpen((previousValue) => !previousValue)
-  }
-
-  function HandleMenuClose() {
-    setIsMenuOpen(false)
-  }
-
   return (
-    <>
-    <header className="p-4 flex justify-between items-center h-20">
+    <header className="p-3 md:p-5 flex justify-between items-center h-20 fixed inset-x-0 top-0 z-50 backdrop-blur-lg ">
         <NavLink to='/' className="text-lg font-bold">
-          <img className='w-40' src="/logo.png" alt="EMER" />
+          <img className='w-30' src="/logo.png" alt="EMER" />
         </NavLink>
         
         <div className="flex gap-6 items-center">
 
-          <NavLink to='/login' className="md:flex hidden opacity-50 hover:transform hover:scale-105 hover:opacity-100">
-            log in
+          <NavLink to='/login' className="flex opacity-70 hover:transform hover:scale-105 hover:opacity-100">
+            Log in
           </NavLink>
-          <NavLink to='/signup' className="md:flex hidden bg-white text-[#030A18] w-20 h-10 rounded-xl items-center justify-center hover:transform hover:scale-105">
-            sign up
+          <NavLink to='/signup' className="px-5 md:flex flex bg-white text-[#030A18] w-auto h-10 rounded-lg items-center justify-center hover:transform hover:scale-105">
+            Sign up <GoArrowUpRight className="ml-2" />
           </NavLink>
 
-            <button
-              type="button"
-              className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
-              aria-expanded={isMenuOpen}
-              onClick={HandleMenuToggle}
-            >
-              {isMenuOpen ? (
-                <span className="z-41 text-4xl font-light leading-none">x</span>
-              ) : (
-                <span className="flex flex-col gap-1.5">
-                  <span className="h-0.5 w-6 rounded-full bg-gray-300"></span>
-                  <span className="h-0.5 w-6 rounded-full bg-gray-300"></span>
-                  <span className="h-0.5 w-6 rounded-full bg-gray-300"></span>
-                </span>
-              )
-              }
-            </button>
         </div>
     </header>
-
-    {isMenuOpen && (
-      <div className="fixed flex-right right-0 w-full h-screen flex-col z-40 flex items-center justify-center bg-[#030A18] backdrop-blur-3xl opacity-95 text-white border-l border-gray-700 md:hidden">
-        <nav className='flex flex-col items-center text-3xl font-bold'>
-          <NavLink to='/' onClick={HandleMenuClose}>
-            <p className='font-medium underline'>Home</p>
-          </NavLink>
-        </nav>
-        <nav className='flex gap-8 text-lg font-bold items-center mt-30'>
-          <NavLink to='/login' onClick={HandleMenuClose}>
-            Log In
-          </NavLink>
-          <NavLink to='/signup' className="bg-white text-[#030A18] w-20 h-10 rounded-xl flex items-center justify-center hover:transform hover:scale-105" onClick={HandleMenuClose}>
-            Sign Up
-          </NavLink>
-        </nav>
-      </div>
-    )}
-    </>
   )
 }

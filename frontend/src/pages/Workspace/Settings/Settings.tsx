@@ -8,7 +8,7 @@ export default function Settings() {
 
       <p className='mt-10 font-bold'>Theme</p>
       <div className='mt-4 flex gap-4 items-center'>
-        <div className="bg-blue-800 w-10 h-10 rounded-sm border border-gray-600"></div>
+        <div className="bg-blue-900 w-10 h-10 rounded-sm border border-gray-600"></div>
         <div className="bg-black w-10 h-10 rounded-sm border border-gray-600"></div>
         <div className="bg-white w-10 h-10 rounded-sm border border-gray-600"></div>
       </div>
@@ -18,7 +18,7 @@ export default function Settings() {
         <p className='underline'>Russian</p>
       </div>
       
-      <NavLink to='/' className='bg-blue-400 text-white font-bold w-40 h-10 rounded-xl flex items-center justify-center hover:transform hover:scale-105 mt-20'>
+      <NavLink to='/' className='bg-cyan-600 text-white font-bold w-40 h-10 rounded-xl flex items-center justify-center hover:transform hover:scale-105 mt-20'>
         Back to home
       </NavLink>
     </section>
