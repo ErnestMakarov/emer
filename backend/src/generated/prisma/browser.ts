@@ -27,3 +27,8 @@ export type Task = Prisma.TaskModel
  * 
  */
 export type Project = Prisma.ProjectModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
