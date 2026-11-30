@@ -32,4 +32,19 @@ model User {
   email       String @unique
   passwordHash  String
   createdAt   DateTime  @default(now())
+
+  sessions    Session[]
+}
+
+model Session {
+  id          String  @id @default(uuid())
+  tokenHash   String  @unique
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime
+
+  userId      String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
 }
