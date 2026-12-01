@@ -1,28 +1,55 @@
 import { NavLink } from 'react-router'
+import { GoArrowLeft } from "react-icons/go";
+import BgLine from '../../../src/assets/HomeBg-line.png'
 
 export default function LogIn() {
   return (
-    <section className="h-[calc(100vh-200px)] flex items-center justify-center">
-        <div className="shadow-cyan-500/50 bg-[#030A10] p-4 rounded-xl max-w-[400px] mx-auto mt-20 flex flex-col gap-2">
-          <img src="/logo.png" alt="EMER" />
-            <p className="text-white text-center ">Log In</p>
-            <p className="text-gray-400 text-center">
-                Welcome back! Please enter your details.
+    <section className="relative isolate overflow-hidden bg-[#070d16] bg-radial-[at_95%_0%] from-blue-600/20 to-transparent to-65% p-5 h-[calc(100vh-120px)] flex items-center ">
+        <NavLink to="/" className="absolute top-20 left-5 z-1000 text-white/80 hover:underline flex items-center gap-2">
+            <GoArrowLeft /> Back to Home
+        </NavLink>
+
+        <div
+            aria-hidden="true"
+            className="hero-dots-up pointer-events-none absolute -right-20 top-24 opacity-50"
+        />
+
+        <form className="w-lg mx-auto mt-20 flex flex-col gap-2">
+            <p className="text-white text-sm font-bold tracking-widest ">YOUR WORKSPACE, WAITING</p>
+            <h3 className="text-white text-7xl font-semibold">
+               Back to your flow.
+            </h3>
+            <p className="text-gray-400">
+                Pick  up where you left off.
             </p>
-            <p className="text-gray-100">Username</p>
-            <input type="text"  placeholder="Enter your username" className="w-full p-2 rounded-md mt-2" />
-            <p className="text-gray-100">Password</p>
-            <input type="password"  placeholder="Enter your password" className="w-full p-2 rounded-md mt-2" />
-            <button className="bg-blue-400 text-white w-full p-2 rounded-md mt-2 hover:bg-blue-500 cursor-pointer">
+            <p className="text-gray-100 mt-10">Email</p>
+            <input type="email"  placeholder="you@example.com" className="bg-blue-800/5 w-full px-5 py-3 rounded-xl  border border-white/50 placeholder:text-sm" />
+            <p className="mt-5 text-gray-100">Password</p>
+            <input type="password"  placeholder="Enter your password" className="bg-blue-800/5 w-full px-5 py-3 rounded-xl  border border-white/50 placeholder:text-sm" />
+            <button type="submit" className="bg-white text-black w-full p-2 rounded-xl mt-5 hover:transform hover:scale-105 cursor-pointer font-bold">
                 Log In
             </button>
-            <NavLink to='/signup' className="text-blue-400 hover:underline text-sm mt-2">
-                Don't have an account? Sign Up
-            </NavLink>
-            <a href="" className="text-blue-400 hover:underline text-sm mt-2">
-                Forgot Password?
-            </a>
-        </div>
+            <div className="flex gap-2 items-center mt-2 text-sm">
+                <p className="text-gray-400 ">
+                    Don't have an account?
+                </p>
+                <NavLink to='/signup' className="text-white underline mt-2">
+                    Create an account
+                </NavLink>
+            </div>
+        </form>
+        <img
+            src={BgLine}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute top-50 left-1/2 z-0 h-auto w-[112%] max-w-none -translate-x-1/2 select-none opacity-65"
+          />
+
+        <div
+            aria-hidden="true"
+            className="hero-dots-bottom pointer-events-none absolute -bottom-32 -left-64 -z-10 opacity-30"
+        />
+    
     </section>
   )
 }
