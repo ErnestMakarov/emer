@@ -4,7 +4,7 @@ import BgLine from '../../../src/assets/HomeBg-line.png'
 
 export default function SingUp() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#070d16] bg-radial-[at_95%_0%] from-blue-600/20 to-transparent to-65% p-5 h-[calc(100vh-120px)] flex items-center ">
+    <section className="relative isolate overflow-hidden bg-[#070d16] bg-radial-[at_95%_0%] from-blue-600/20 to-transparent to-65% p-5 md:h-[calc(100vh-80px)] h-[calc(110vh-10px)] flex items-center ">
         <NavLink to="/" className="absolute top-20 left-5 z-1000 text-white/80 hover:underline flex items-center gap-2">
             <GoArrowLeft /> Back to Home
         </NavLink>
