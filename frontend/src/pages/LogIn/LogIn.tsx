@@ -1,55 +1,126 @@
-import { NavLink } from 'react-router'
+import { useState } from "react";
+import { NavLink } from "react-router";
 import { GoArrowLeft } from "react-icons/go";
-import BgLine from '../../../src/assets/HomeBg-line.png'
+import { BiShow, BiHide } from "react-icons/bi";
+import BgLine from "../../../src/assets/HomeBg-line.png";
 
 export default function LogIn() {
-  return (
-    <section className="relative isolate overflow-hidden bg-[#070d16] bg-radial-[at_95%_0%] from-blue-600/20 to-transparent to-65% p-5 md:h-[calc(100vh-80px)] h-[calc(100vh-10px)] flex items-center ">
-        <NavLink to="/" className="absolute top-20 left-5 z-1000 text-white/80 hover:underline flex items-center gap-2">
-            <GoArrowLeft /> Back to Home
-        </NavLink>
+  const [showPassword, setShowPassword] = useState(false);
 
-        <div
-            aria-hidden="true"
-            className="hero-dots-up pointer-events-none absolute -right-20 top-24 opacity-50"
+  return (
+    <section className="relative isolate flex min-h-svh items-center overflow-hidden bg-[#070d16] bg-radial-[at_95%_0%] from-blue-600/20 to-transparent to-65% px-5 pt-36 pb-12 sm:px-8 sm:pb-16">
+      <NavLink
+        to="/"
+        className="absolute top-24 left-5 z-20 flex items-center gap-2 rounded text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 sm:left-8"
+      >
+        <GoArrowLeft aria-hidden="true" />
+        Back to Home
+      </NavLink>
+
+      <div
+        aria-hidden="true"
+        className="hero-dots-up pointer-events-none absolute -right-20 top-24 z-0 opacity-50"
+      />
+
+      <form
+        onSubmit={event => event.preventDefault()}
+        className="relative z-10 mx-auto flex w-full max-w-lg flex-col gap-2"
+      >
+        <p className="text-xs font-bold tracking-widest text-white/80 sm:text-sm">
+          YOUR WORKSPACE, WAITING.
+        </p>
+
+        <h1 className="mt-2 text-5xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl md:text-7xl">
+          Back to your flow.
+        </h1>
+
+        <p className="mt-2 text-gray-400">
+          Pick up where you left off.
+        </p>
+
+        <label
+          htmlFor="login-email"
+          className="mt-8 text-sm text-gray-100"
+        >
+          Email
+        </label>
+
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          autoComplete="username"
+          required
+          maxLength={254}
+          placeholder="you@example.com"
+          className="w-full rounded-xl border border-white/30 bg-blue-800/5 px-4 py-3 text-base text-white transition-colors outline-none placeholder:text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
         />
 
-        <form className="w-lg mx-auto mt-20 flex flex-col gap-2">
-            <p className="text-white text-sm font-bold tracking-widest ">YOUR WORKSPACE, WAITING</p>
-            <h3 className="text-white text-7xl font-semibold">
-               Back to your flow.
-            </h3>
-            <p className="text-gray-400">
-                Pick  up where you left off.
-            </p>
-            <p className="text-gray-100 mt-10">Email</p>
-            <input type="email"  placeholder="you@example.com" className="bg-blue-800/5 w-full px-5 py-3 rounded-xl  border border-white/50 placeholder:text-sm" />
-            <p className="mt-5 text-gray-100">Password</p>
-            <input type="password"  placeholder="Enter your password" className="bg-blue-800/5 w-full px-5 py-3 rounded-xl  border border-white/50 placeholder:text-sm" />
-            <button type="submit" className="bg-white text-black w-full p-2 rounded-xl mt-5 hover:transform hover:scale-105 cursor-pointer font-bold">
-                Log In
-            </button>
-            <div className="flex gap-2 items-center mt-2 text-sm">
-                <p className="text-gray-400 ">
-                    Don't have an account?
-                </p>
-                <NavLink to='/signup' className="text-white underline mt-2">
-                    Create an account
-                </NavLink>
-            </div>
-        </form>
-        <img
-            src={BgLine}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute top-50 left-1/2 z-0 h-auto w-[112%] max-w-none -translate-x-1/2 select-none opacity-65"
+        <label
+          htmlFor="login-password"
+          className="mt-4 text-sm text-gray-100"
+        >
+          Password
+        </label>
+
+        <div className="relative">
+          <input
+            id="login-password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            autoComplete="current-password"
+            required
+            maxLength={128}
+            placeholder="Enter your password"
+            className="w-full rounded-xl border border-white/30 bg-blue-800/5 py-3 pl-4 pr-14 text-base text-white transition-colors outline-none placeholder:text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
           />
 
-        <div
-            aria-hidden="true"
-            className="hero-dots-bottom pointer-events-none absolute -bottom-32 -left-64 -z-10 opacity-30"
-        />
-    
+          <button
+            type="button"
+            onClick={() => setShowPassword(previous => !previous)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 flex w-12 cursor-pointer items-center justify-center rounded-r-xl text-xl text-white/60 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-cyan-400"
+          >
+            {showPassword ? (
+              <BiHide aria-hidden="true" />
+            ) : (
+              <BiShow aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        <button
+          type="submit"
+          className="mt-6 min-h-12 w-full cursor-pointer rounded-xl bg-white px-5 py-3 font-bold text-black transition-colors hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+        >
+          Log In
+        </button>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+          <p className="text-gray-400">
+            Don't have an account?
+          </p>
+
+          <NavLink
+            to="/signup"
+            className="rounded text-white underline underline-offset-4 transition-colors hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+          >
+            Create an account
+          </NavLink>
+        </div>
+      </form>
+
+      <img
+        src={BgLine}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute top-50 left-1/2 z-0 h-auto w-[112%] max-w-none -translate-x-1/2 select-none opacity-65"
+      />
+
+      <div
+        aria-hidden="true"
+        className="hero-dots-bottom pointer-events-none absolute -bottom-32 -left-64 z-0 opacity-30"
+      />
     </section>
-  )
+  );
 }
