@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { createHash, randomBytes } from 'node:crypto';
 
 @Injectable()
 export class AuthService {
@@ -66,5 +67,30 @@ export class AuthService {
             email: user.email,
             createdAt: user.createdAt,
         }
+    }
+
+    async createSession(userId: string) {
+        const token = randomBytes(32).toString('hex');
+
+        const  tokenHash = createHash('sha256')
+            .update(token)
+            .digest('hex');
+        
+        const expiresAt = new Date(
+            Date.now() + 7 * 24 * 60 * 60 * 1000 // 7 days
+        );
+
+        await this.prisma.session.create({
+            data: {
+                tokenHash,
+                userId,
+                expiresAt,
+            },
+        });
+
+        return {
+            token,
+            expiresAt,
+        };
     }
 }

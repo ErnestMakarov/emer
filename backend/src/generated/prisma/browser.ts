@@ -32,3 +32,8 @@ export type Project = Prisma.ProjectModel
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
