@@ -1,8 +1,8 @@
-import { Body, Controller, HttpCode, Post, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -34,5 +34,21 @@ export class AuthController {
         response.setHeader('Cache-Control', 'no-store');
 
         return user;
+    }
+
+    @Get('me')
+    getMe(
+        @Req() request: Request,
+        @Res({ passthrough: true }) response: Response,
+    ) {
+        response.setHeader('Cache-Control', 'no-store');
+
+        const cookies = request.cookies as
+            | Record<string, unknown>
+            | undefined;
+
+        return this.authService.getUserFromSession(
+            cookies?.emer_session,
+        );
     }
 }

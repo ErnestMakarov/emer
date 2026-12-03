@@ -93,4 +93,40 @@ export class AuthService {
             expiresAt,
         };
     }
+
+    async getUserFromSession(token: unknown) {
+        if (
+            typeof token !== 'string' ||
+            !/^[a-f0-9]{64}$/.test(token)
+        ) {
+            throw new UnauthorizedException('Not authenticated');
+        }
+
+        const tokenHash = createHash('sha256')
+            .update(token)
+            .digest('hex');
+
+        const session = await this.prisma.session.findUnique({
+            where: {
+                tokenHash,
+            },
+            select: {
+                expiresAt: true,
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                        createdAt: true,
+                    },
+                },
+            },
+        });
+        
+        if (!session || session.expiresAt.getTime() <= Date.now()) {
+            throw new UnauthorizedException('Not authenticated');
+        }
+
+        return session.user;
+    }
 }
