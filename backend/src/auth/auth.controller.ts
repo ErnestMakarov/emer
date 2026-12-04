@@ -51,4 +51,28 @@ export class AuthController {
             cookies?.emer_session,
         );
     }
+
+    @Post('logout')
+    @HttpCode(200)
+    async logout(
+        @Req() request: Request,
+        @Res({ passthrough: true }) response: Response,
+    ) {
+        response.setHeader('Cache-Control', 'no-store');
+
+        const cookies = request.cookies as
+            | Record<string, unknown>
+            | undefined;
+
+        await this.authService.logout(cookies?.emer_session);
+
+        response.clearCookie('emer_session', {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            path: '/',
+        });
+
+        return { loggedOut: true };
+    }
 }

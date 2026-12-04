@@ -129,4 +129,23 @@ export class AuthService {
 
         return session.user;
     }
+
+    async logout(token: unknown) {
+        if (
+            typeof token !== 'string' ||
+            !/^[a-f0-9]{64}$/.test(token)
+        ) {
+            return;
+        }
+
+        const tokenHash = createHash('sha256')
+            .update(token)
+            .digest('hex');
+        
+        await this.prisma.session.deleteMany({
+            where: {
+                tokenHash,
+            },
+        });
+    }
 }
