@@ -18,6 +18,6 @@ export class RegisterDto {
     email!: string;
 
     @IsString()
-    @Length(15, 128)
+    @Length(8, 128)
     password!: string;
 }

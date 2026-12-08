@@ -1,11 +1,71 @@
 import { useState } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { GoArrowLeft } from "react-icons/go";
 import { BiShow, BiHide } from "react-icons/bi";
 import BgLine from "../../../src/assets/HomeBg-line.png";
+import type { FormEvent } from "react";
+
 
 export default function SignUp() {
   const [showPassword, setShowPassword] = useState(false);
+
+  const navigate = useNavigate();
+
+  const [isRegistering, setIsRegistering] = useState(false);
+  const [registerError, setRegisterError] = useState("");
+
+  async function handleRegister(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (isRegistering) return;
+
+    const formData = new FormData(event.currentTarget);
+
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "")
+      .trim()
+      .toLowerCase();
+    const password = String(formData.get("password") ?? "");
+
+    setIsRegistering(true);
+    setRegisterError("");
+
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          password 
+        }),
+      });
+    if (!response.ok) {
+      const data: { message?: string | string[] } | null =
+        await response.json().catch(() => null);
+      
+      const message = Array.isArray(data?.message)
+        ? data.message.join(" ")
+        : data?.message;
+
+      throw new Error(
+        message || 'Could not create account. Please try again.'
+      );
+    }
+
+    navigate("/login", { replace: true });
+    } catch (error) {
+      setRegisterError(
+        error instanceof Error
+          ? error.message
+          : "Could not create account. Please try again."
+      );
+    } finally {
+      setIsRegistering(false);
+    }
+  }
 
   return (
     <section className="relative isolate flex min-h-svh items-center overflow-hidden bg-[#070d16] bg-radial-[at_95%_0%] from-blue-600/20 to-transparent to-65% px-5 pt-36 pb-12 sm:px-8 sm:pb-16">
@@ -23,7 +83,8 @@ export default function SignUp() {
       />
 
       <form
-        onSubmit={event => event.preventDefault()}
+        onSubmit={handleRegister}
+        aria-busy={isRegistering}
         className="relative z-10 mx-auto flex w-full max-w-lg flex-col gap-2"
       >
         <p className="text-xs font-bold tracking-widest text-white/80 sm:text-sm">
@@ -46,6 +107,7 @@ export default function SignUp() {
         </label>
 
         <input
+          disabled={isRegistering}
           id="signup-name"
           name="name"
           type="text"
@@ -65,6 +127,7 @@ export default function SignUp() {
         </label>
 
         <input
+          disabled={isRegistering}
           id="signup-email"
           name="email"
           type="email"
@@ -84,13 +147,14 @@ export default function SignUp() {
 
         <div className="relative">
           <input
+            disabled={isRegistering}
             id="signup-password"
             name="password"
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
             aria-describedby="signup-password-hint"
             required
-            minLength={15}
+            minLength={8}
             maxLength={128}
             placeholder="Create a password"
             className="w-full rounded-xl border border-white/30 bg-blue-800/5 py-3 pl-4 pr-14 text-base text-white transition-colors outline-none placeholder:text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
@@ -114,14 +178,21 @@ export default function SignUp() {
           id="signup-password-hint"
           className="text-xs text-gray-400"
         >
-          At least 15 characters.
+          At least 8 characters.
         </p>
+
+        {registerError && (
+          <p role="alert" className="mt-2 text-sm text-red-400">
+            {registerError}
+          </p>
+        )}
 
         <button
           type="submit"
-          className="mt-6 min-h-12 w-full cursor-pointer rounded-xl bg-white px-5 py-3 font-bold text-black transition-colors hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+          disabled={isRegistering}
+          className="mt-6 min-h-12 w-full cursor-pointer rounded-xl bg-white px-5 py-3 font-bold text-black transition-colors hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Create Account
+          {isRegistering ? "Creating account..." : "Create Account"}
         </button>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
