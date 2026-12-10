@@ -1,11 +1,73 @@
 import { useState } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { GoArrowLeft } from "react-icons/go";
 import { BiShow, BiHide } from "react-icons/bi";
 import BgLine from "../../../src/assets/HomeBg-line.png";
+import type { FormEvent } from "react";
 
 export default function LogIn() {
   const [showPassword, setShowPassword] = useState(false);
+
+  const navigate = useNavigate();
+
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState("");
+
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (isLoggingIn) return;
+
+    const formData = new FormData(event.currentTarget);
+
+    const email = String(formData.get("email") ?? "")
+    .trim()
+    .toLowerCase();
+
+    const password = String(formData.get("password") ?? "");
+
+    setIsLoggingIn(true);
+    setLoginError("");
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+
+
+
+      if (!response.ok) {
+        const data: { message?: string | string[] } | null =
+          await response.json().catch(() => null);
+
+          const message = Array.isArray(data?.message)
+            ? data.message.join(" ")
+            : data?.message;
+
+        throw new Error(
+          message || 'Could not log in. Please check your credentials.'
+        );
+      }
+
+      navigate("/workspace/main", { replace: true });
+    } catch (error) {
+      setLoginError(
+        error instanceof Error
+          ? error.message
+          : 'Could not log in. Please try again.'
+      );
+    } finally {
+      setIsLoggingIn(false);
+    }
+  }
 
   return (
     <section className="relative isolate flex min-h-svh items-center overflow-hidden bg-[#070d16] bg-radial-[at_95%_0%] from-blue-600/20 to-transparent to-65% px-5 pt-36 pb-12 sm:px-8 sm:pb-16">
@@ -23,7 +85,8 @@ export default function LogIn() {
       />
 
       <form
-        onSubmit={event => event.preventDefault()}
+        onSubmit={handleLogin}
+        aria-busy={isLoggingIn}
         className="relative z-10 mx-auto flex w-full max-w-lg flex-col gap-2"
       >
         <p className="text-xs font-bold tracking-widest text-white/80 sm:text-sm">
@@ -89,11 +152,18 @@ export default function LogIn() {
           </button>
         </div>
 
+        {loginError && (
+          <p className="mt-4 text-sm text-red-400" role="alert">
+            {loginError}
+          </p>
+        )}
+
         <button
           type="submit"
+          disabled={isLoggingIn}
           className="mt-6 min-h-12 w-full cursor-pointer rounded-xl bg-white px-5 py-3 font-bold text-black transition-colors hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
         >
-          Log In
+          {isLoggingIn ? "Logging in..." : "Log In"}
         </button>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
