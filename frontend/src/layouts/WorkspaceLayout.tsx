@@ -7,8 +7,14 @@ import { IoSettingsSharp } from "react-icons/io5";
 import { CgProfile } from "react-icons/cg";
 import { FaCalendarAlt } from "react-icons/fa";
 
+import { useAuth } from "../context/AuthContext";
+
 
 export default function WorkspaceLayout() {
+    const { user, isLoading } = useAuth();
+
+    console.log("Auth user:", user);
+    console.log("Auth loading:", isLoading);
   return (
     <div className='bg-linear-to-r from-[#030A18] to-[#011d42] min-h-screen text-white'>
         <header className="h-20 flex justify-between items-center backdrop-blur-3xl opacity-95 text-white px-5">

@@ -10,6 +10,8 @@ import Main from '../pages/Workspace/Main/Main.tsx'
 import Profile from '../pages/Workspace/Profile/Profile.tsx'
 import ProjectPage from '../pages/Workspace/ProjectPage/ProjectPage.tsx'
 
+import ProtectedRoute from "../components/ProtectedRoute.tsx"
+
 
 export const router = createBrowserRouter([
   {
@@ -32,29 +34,19 @@ export const router = createBrowserRouter([
   },
   
   {
-    path: '/workspace',
-    Component: WorkspaceLayout,
-    children: [
-      {
-        path: 'main',
-        Component: Main,
-      },
-      {
-        path: 'todo',
-        Component: Todo,
-      },
-      {
-        path: 'settings',
-        Component: Settings,
-      },
-      {
-        path: 'profile',
-        Component: Profile,
-      },
-      {
-        path: 'projects/:id',
-        Component: ProjectPage,
-      }
-    ]
-  }
+  path: '/workspace',
+  Component: ProtectedRoute,
+  children: [
+    {
+      Component: WorkspaceLayout,
+      children: [
+        { path: 'main', Component: Main },
+        { path: 'todo', Component: Todo },
+        { path: 'settings', Component: Settings },
+        { path: 'profile', Component: Profile },
+        { path: 'projects/:id', Component: ProjectPage }
+      ]
+    }
+  ]
+}
 ])
