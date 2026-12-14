@@ -4,11 +4,13 @@ import { GoArrowLeft } from "react-icons/go";
 import { BiShow, BiHide } from "react-icons/bi";
 import BgLine from "../../../src/assets/HomeBg-line.png";
 import type { FormEvent } from "react";
+import { useAuth } from "../../context/AuthContext";
 
 export default function LogIn() {
   const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate();
+  const { refreshUser } = useAuth();
 
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginError, setLoginError] = useState("");
@@ -57,7 +59,16 @@ export default function LogIn() {
         );
       }
 
-      navigate("/workspace/main", { replace: true });
+      const user = await refreshUser();
+
+      if (!user) {
+        throw new Error(
+          "Login succeeded, but session verification failed."
+        )
+      }
+
+      navigate("/workspace/main", { replace: true })
+
     } catch (error) {
       setLoginError(
         error instanceof Error
