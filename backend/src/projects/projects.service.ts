@@ -5,31 +5,42 @@ import { PrismaService } from '../prisma/prisma.service.js';
 export class ProjectsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  getProjects() {
-    return this.prisma.project.findMany();
+  getProjects(userId: string) {
+    return this.prisma.project.findMany({
+      where: { userId },
+    });
   }
 
-  getProjectById(id : string) {
-    return this.prisma.project.findUnique({
-      where: { id },
+  getProjectById(id: string, userId: string) {
+    return this.prisma.project.findFirst({
+      where: {
+        id,
+        userId,
+      },
     });
   }
  
   createProject(project: {
     name: string;
     description?: string;
-  }) {
+  },
+  userId: string,
+  ) {
     return this.prisma.project.create({
       data: {
         name: project.name,
         description: project.description ?? '',
+        userId,
       },
     });
   }
 
-  deleteProject(id: string) {
+  deleteProject(id: string, userId: string) {
     return this.prisma.project.deleteMany({
-      where: { id },
+      where: {
+        id,
+        userId,
+      },
     });
     }
 }

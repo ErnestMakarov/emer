@@ -26,7 +26,7 @@ export class AuthController {
         response.cookie('emer_session', session.token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
+            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
             expires: session.expiresAt,
             path: '/',  
         });
@@ -69,7 +69,7 @@ export class AuthController {
         response.clearCookie('emer_session', {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
+            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
             path: '/',
         });
 

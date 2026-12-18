@@ -23,6 +23,9 @@ model Project {
   description String   @default("")
   createdAt   DateTime @default(now())
 
+  userId      String
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   tasks       Task[]
 }
 
@@ -34,6 +37,7 @@ model User {
   createdAt   DateTime  @default(now())
 
   sessions    Session[]
+  projects    Project[]
 }
 
 model Session {

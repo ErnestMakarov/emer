@@ -1,5 +1,5 @@
 
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 type TaskStatus = 'todo' | 'inProgress' | 'done';
@@ -8,10 +8,13 @@ type TaskStatus = 'todo' | 'inProgress' | 'done';
 export class TasksService {
   constructor(private readonly prisma: PrismaService) {}
 
-  getTasks(projectId: string) {
+  async getTasks(projectId: string, userId: string) {
     return this.prisma.task.findMany({
       where: {
         projectId,
+        project: {
+          userId,
+        },
       },
       orderBy: {
         id: 'desc'
@@ -19,27 +22,60 @@ export class TasksService {
     });
   }
 
-  createTask(projectId: string, title: string) {
+  async createTask(projectId: string, title: string, userId: string) {
+    const project = await this.prisma.project.findFirst({
+      where: {
+        id: projectId,
+        userId,
+      },
+    });
+
+    if (!project) {
+      throw new NotFoundException('Project not found');
+    }
+
     return this.prisma.task.create({
       data: {
         title,
-        project: {
-          connect: { id: projectId },
-        },
+        projectId,
       },
     });
   }
 
-  updateTask(id: number, status: TaskStatus) {
-    return this.prisma.task.update({
-      where: { id },
-      data: { status },
+  async updateTask(id: number, status: TaskStatus, userId: string) {
+    const result = await this.prisma.task.updateMany({
+      where: {
+        id,
+        project: {
+          userId,
+        },
+      },
+      data: {
+        status,
+      },
     });
+
+    if (result.count === 0) {
+      throw new NotFoundException('Task not found');
+    }
+
+    return { updated: true };
   }
 
-  deleteTask(id: number) {
-    return this.prisma.task.delete({
-      where: { id },
+  async deleteTask(id: number, userId: string) {
+    const result = await this.prisma.task.deleteMany({
+      where: {
+        id,
+        project: {
+          userId,
+        },
+      },
     });
+
+    if (result.count === 0) {
+      throw new NotFoundException('Task not found');
+    }
+
+    return { deleted: true };
   }
 }
