@@ -21,7 +21,7 @@ export default function Main() {
       async function loadProjects() {
         try {
           const response  = await fetch(
-            'https://emer-ba4t.onrender.com/projects',
+            '/api/projects',
             { signal: controller.signal }
           );
 
@@ -68,7 +68,7 @@ export default function Main() {
     if (!projectName.trim()) return;
 
     try {
-      const response = await fetch('https://emer-ba4t.onrender.com/projects', {
+      const response = await fetch('/api/projects', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
