@@ -35,7 +35,7 @@ export default function ProjectPage() {
   const [statusError, setStatusError] = useState('')
 
   useEffect(() => {
-    fetch(`https://emer-ba4t.onrender.com/projects/${id}`)
+    fetch(`/api/projects/${id}`)
       .then(response => {
         if(!response.ok) {
           throw new Error('Failed to load project')
@@ -50,7 +50,7 @@ export default function ProjectPage() {
     useEffect(() => {
       const controller = new AbortController()
 
-      fetch(`https://emer-ba4t.onrender.com/projects/${id}/tasks`, {
+      fetch(`/api/projects/${id}/tasks`, {
          signal: controller.signal 
       })
       .then(response => {
@@ -83,7 +83,7 @@ export default function ProjectPage() {
       if (!taskTitle.trim()) return;
 
       try {
-        const response = await fetch(`https://emer-ba4t.onrender.com/projects/${id}/tasks`, {
+        const response = await fetch(`/api/projects/${id}/tasks`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -108,7 +108,7 @@ export default function ProjectPage() {
     async function handleDeleteTask(taskId: number) {
       try {
         const response = await fetch(
-          `https://emer-ba4t.onrender.com/tasks/${taskId}`,
+          `/api/tasks/${taskId}`,
           {
             method: "DELETE",
           }
@@ -132,7 +132,7 @@ export default function ProjectPage() {
 
         try {
           const response = await fetch(
-            `https://emer-ba4t.onrender.com/projects/${id}`, 
+            `/api/projects/${id}`, 
             {
               method: "DELETE"
             }
@@ -170,7 +170,7 @@ export default function ProjectPage() {
 
         try {
           const response = await fetch(
-            `https://emer-ba4t.onrender.com/tasks/${taskId}`,
+            `/api/tasks/${taskId}`,
             {
               method: 'PATCH',
               headers: {
