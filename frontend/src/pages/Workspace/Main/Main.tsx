@@ -2,6 +2,7 @@ import { useState, useEffect} from 'react'
 import { Link } from 'react-router'
 import { CiSearch } from "react-icons/ci";
 import { GoArrowUpRight } from "react-icons/go";
+import { useAuth } from '../../../context/AuthContext'
 
     type Project = {
       id: string;
@@ -94,12 +95,14 @@ export default function Main() {
     }
   }
 
+  const { user } = useAuth()
+
   return (
     <>
         <section className='p-5'>
             <div>
                 <div className="flex justify-between text-gray-300">
-                  <p>Hi, Ernest!</p>
+                  <p>Hi, {user?.name || 'there'}</p>
                   <p className="text-gray-300">{new Date().toLocaleDateString('ru-RU')}</p>
                 </div>
                 <h3 className="mt-1 font-bold text-2xl">Your Workspace</h3>
