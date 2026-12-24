@@ -126,7 +126,7 @@ export default function Main() {
               {projects.map(project => (
                 <Link to={`/workspace/projects/${project.id}`}
                   key={project.id}
-                  className="rounded-xl border border-gray-500 bg-sky-500/10 p-4"
+                  className="rounded-xl border border-gray-500 bg-black/5 p-4"
                 >
                   <div className="flex justify-between">
                     <h4 className="font-bold text-white">
