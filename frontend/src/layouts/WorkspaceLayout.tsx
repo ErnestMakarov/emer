@@ -46,7 +46,7 @@ export default function WorkspaceLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-4 rounded-xl px-4 py-3 font-semibold transition-colors ${
                   isActive
-                    ? 'bg-sky-500/15 text-white'
+                    ? 'border-white/15 border text-white'
                     : 'text-white/55 hover:bg-white/5 hover:text-white'
                 }`
               }
@@ -63,7 +63,7 @@ export default function WorkspaceLayout() {
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-xl border p-3 transition-colors ${
                 isActive
-                  ? 'border-sky-500/40 bg-sky-500/10 text-sky-400'
+                  ? 'border-white/40 bg-white-/10 text-white'
                   : 'border-white/10 text-white/60 hover:bg-white/5 hover:text-white'
               }`
             }
