@@ -6,6 +6,8 @@ import { IoSettingsSharp } from 'react-icons/io5'
 import { CgProfile } from 'react-icons/cg'
 import { FaCalendarAlt } from 'react-icons/fa'
 
+import { useState, useEffect } from 'react'
+
 const navItems = [
   {
     to: '/workspace/main',
@@ -25,10 +27,29 @@ const navItems = [
 ]
 
 export default function WorkspaceLayout() {
-  return (
-    <div className="min-h-screen bg-linear-to-r from-[#030A18] to-[#011d42] text-white">
+  
+  const [workspaceColor, setWorkspaceColor] = useState(
+    () => localStorage.getItem('workspaceColor') || '#310018'
+  )
 
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-white/10 bg-[#071426]/30 px-3 py-8 backdrop-blur-2xl lg:flex">
+  useEffect(() => {
+    function handleColorChange(event: Event) {
+        const customEvent = event as CustomEvent<string>
+        setWorkspaceColor(customEvent.detail)
+    }
+
+    window.addEventListener('workspaceColorChange', handleColorChange)
+
+    return () => {
+        window.removeEventListener('workspaceColorChange', handleColorChange)
+    }
+  }, [])
+
+  return (
+    <div style={{background: `linear-gradient(to right, #000000, ${workspaceColor})`}}
+        className="min-h-screen text-white">
+
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-white/10 bg-[#000000]/30 px-3 py-8 backdrop-blur-2xl lg:flex">
 
         <Link to="/workspace/main" className="mb-16">
           <img
