@@ -229,7 +229,7 @@ export default function ProjectPage() {
         />
         <button 
           onClick={handleAddTask} 
-          className="mt-6 bg-linear-to-r from-cyan-500 to-blue-500/20 text-white px-5 py-2 font-bold cursor-pointer rounded-xl"
+          className="mt-6 bg-linear-to-r from-white to-gray-100 text-black px-5 py-2 font-bold cursor-pointer rounded-xl"
         >
           Add
         </button>
@@ -251,7 +251,7 @@ export default function ProjectPage() {
         {tasks.map(task => (
           <div
             key={task.id}
-            className="flex flex-col gap-4 rounded-xl border border-white/15 bg-sky-500/5 p-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-4 rounded-xl border border-white/15 bg-black/20 p-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <h3
               className={`min-w-0 flex-1 font-medium break-words ${

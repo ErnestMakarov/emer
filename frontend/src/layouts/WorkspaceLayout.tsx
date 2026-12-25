@@ -102,7 +102,7 @@ export default function WorkspaceLayout() {
       </main>
 
       <nav className="fixed inset-x-0 bottom-4 z-50 px-4 lg:hidden">
-        <div className="mx-auto flex h-16 max-w-md items-center justify-around rounded-2xl border border-white/10 bg-black/10 text-white shadow-xl backdrop-blur-2xl">
+        <div className="mx-auto flex h-16 max-w-md items-center justify-around rounded-2xl border border-white/10 bg-black/10 text-white shadow-5xl backdrop-blur-lg">
 
           {navItems.map(({ to, label, icon: Icon }) => (
             <NavLink
