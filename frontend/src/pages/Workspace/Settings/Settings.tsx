@@ -13,7 +13,7 @@ const colors = [
 
 export default function Settings() {
   const [selectedColor, setSelectedColor] = useState(
-    () => localStorage.getItem('workspaceColor') || '#310018'
+    () => localStorage.getItem('workspaceColor') || '#011F4B'
   )
 
   function changeColor(color: string) {

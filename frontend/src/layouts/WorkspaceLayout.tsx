@@ -8,6 +8,8 @@ import { FaCalendarAlt } from 'react-icons/fa'
 
 import { useState, useEffect } from 'react'
 
+import ScrollToTop from '../components/ScrollToTop'
+
 const navItems = [
   {
     to: '/workspace/main',
@@ -15,8 +17,8 @@ const navItems = [
     icon: IoHome,
   },
   {
-    to: '/workspace/todo',
-    label: 'Projects',
+    to: '/workspace/calendar',
+    label: 'Calendar',
     icon: FaCalendarAlt,
   },
   {
@@ -29,7 +31,7 @@ const navItems = [
 export default function WorkspaceLayout() {
   
   const [workspaceColor, setWorkspaceColor] = useState(
-    () => localStorage.getItem('workspaceColor') || '#310018'
+    () => localStorage.getItem('workspaceColor') || '#011F4B'
   )
 
   useEffect(() => {
@@ -131,7 +133,7 @@ export default function WorkspaceLayout() {
 
         </div>
       </nav>
-
+        <ScrollToTop />
     </div>
   )
 }
