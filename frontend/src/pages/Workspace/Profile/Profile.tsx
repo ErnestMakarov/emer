@@ -58,7 +58,7 @@ export default function Profile() {
           <MdDeleteOutline className='text-3xl text-red-400 mt-1'/>
           <div>
             <h4 className='text-left'>Delete account</h4>
-            <p className='text-sm text-gray-300'>Permanently remove your account and all data</p>
+            <p className='text-sm text-gray-300 text-left'>Permanently remove your account and all data</p>
           </div>
         </div>
         <div className=" flex w-full bg-red-500/10 border-red-500/50 border rounded-xl p-2 items-center gap-2 mt-2">

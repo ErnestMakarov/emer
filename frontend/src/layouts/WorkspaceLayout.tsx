@@ -1,57 +1,116 @@
-import { Link, Outlet } from 'react-router'
 
-import { NavLink } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 
-import { IoHome } from "react-icons/io5";
-import { IoSettingsSharp } from "react-icons/io5";
-import { CgProfile } from "react-icons/cg";
-import { FaCalendarAlt } from "react-icons/fa";
+import { IoHome } from 'react-icons/io5'
+import { IoSettingsSharp } from 'react-icons/io5'
+import { CgProfile } from 'react-icons/cg'
+import { FaCalendarAlt } from 'react-icons/fa'
 
-import { useAuth } from "../context/AuthContext";
-
+const navItems = [
+  {
+    to: '/workspace/main',
+    label: 'Main',
+    icon: IoHome,
+  },
+  {
+    to: '/workspace/todo',
+    label: 'Projects',
+    icon: FaCalendarAlt,
+  },
+  {
+    to: '/workspace/settings',
+    label: 'Settings',
+    icon: IoSettingsSharp,
+  },
+]
 
 export default function WorkspaceLayout() {
-    const { user, isLoading } = useAuth();
-
-    console.log("Auth user:", user);
-    console.log("Auth loading:", isLoading);
   return (
-    <div className='bg-linear-to-r from-[#030A18] to-[#011d42] min-h-screen text-white'>
-        <header className="h-20 flex justify-between items-center backdrop-blur-3xl opacity-95 text-white px-5">
-            <img src="/logo.png" alt="Logo" className='h-10' />
-            <nav className='md:flex hidden gap-8 text-lg font-bold items-center'> 
-                <NavLink to='/workspace/main'>Main</NavLink>
-                <NavLink to="/workspace/todo">Projects</NavLink>
-                <NavLink to="/workspace/settings">Settings</NavLink>
-            </nav>
-            <Link to="/workspace/profile" className='items-center gap-2 text-sm text-white/50 hover:text-white'>
-                <CgProfile className='text-4xl'/>
-            </Link>
-        </header>
-        <main>
-            <Outlet />
-        </main>
-     <nav className='fixed inset-x-0 bottom-5 z-40 md:hidden'>
-        <div className='flex justify-around items-center bg-black/20 backdrop-blur-3xl text-white h-18 w-[90%] mx-auto rounded-2xl border border-gray-500'>
-            <NavLink to="/workspace/main" className='flex flex-col items-center gap-1'>
-                <IoHome className='text-2xl' />
-                <span className='text-sm'>Main</span>
-            </NavLink>
-            <NavLink to="/workspace/todo" className='flex flex-col items-center gap-1'>
-                <FaCalendarAlt className='text-2xl' />
-                <span className='text-sm'>Calendar</span>
-            </NavLink>
-            <NavLink to="/workspace/settings" className='flex flex-col items-center gap-1'>
-                <IoSettingsSharp className='text-2xl' />
-                <span className='text-sm'>Settings</span>
-            </NavLink>
-            <NavLink to="/workspace/profile" className='flex flex-col items-center gap-1'>
-                <CgProfile className='text-2xl' />
-                <span className='text-sm'>Profile</span>
+    <div className="min-h-screen bg-linear-to-r from-[#030A18] to-[#011d42] text-white">
 
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-white/10 bg-[#071426]/30 px-3 py-8 backdrop-blur-2xl lg:flex">
+
+        <Link to="/workspace/main" className="mb-16">
+          <img
+            src="/logo.png"
+            alt="EMER"
+            className="h-10 w-auto"
+          />
+        </Link>
+
+        <nav className="flex flex-col gap-3">
+          {navItems.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                `flex items-center gap-4 rounded-xl px-4 py-3 font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-sky-500/15 text-white'
+                    : 'text-white/55 hover:bg-white/5 hover:text-white'
+                }`
+              }
+            >
+              <Icon className="text-xl" />
+              <span>{label}</span>
             </NavLink>
+          ))}
+        </nav>
+
+        <div className="mt-auto">
+          <NavLink
+            to="/workspace/profile"
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-xl border p-3 transition-colors ${
+                isActive
+                  ? 'border-sky-500/40 bg-sky-500/10 text-sky-400'
+                  : 'border-white/10 text-white/60 hover:bg-white/5 hover:text-white'
+              }`
+            }
+          >
+            <CgProfile className="text-3xl" />
+            <span className="font-medium">Profile</span>
+          </NavLink>
+        </div>
+      </aside>
+
+      <main className="min-h-screen pb-28 lg:ml-64 lg:pb-0">
+        <Outlet />
+      </main>
+
+      <nav className="fixed inset-x-0 bottom-4 z-50 px-4 lg:hidden">
+        <div className="mx-auto flex h-16 max-w-md items-center justify-around rounded-2xl border border-white/10 bg-black/10 text-white shadow-xl backdrop-blur-2xl">
+
+          {navItems.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                `flex flex-col items-center gap-1 transition-colors ${
+                  isActive ? 'text-white' : 'text-white/50'
+                }`
+              }
+            >
+              <Icon className="text-xl" />
+              <span className="text-xs">{label}</span>
+            </NavLink>
+          ))}
+
+          <NavLink
+            to="/workspace/profile"
+            className={({ isActive }) =>
+              `flex flex-col items-center gap-1 transition-colors ${
+                isActive ? 'text-white' : 'text-white/50'
+              }`
+            }
+          >
+            <CgProfile className="text-xl" />
+            <span className="text-xs">Profile</span>
+          </NavLink>
+
         </div>
       </nav>
+
     </div>
   )
 }
